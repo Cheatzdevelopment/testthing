@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexStore | Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">NexStore <span>Pro</span></div>
+            <nav class="menu">
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#">📦 Inventory</a>
+                <a href="#">📊 Sales</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+                </div>
+                <button class="btn-add" onclick="toggleModal('add')">Add Product</button>
+            </header>
+
+            <div class="content-body">
+                <div class="page-info">
+                    <h1>Inventory Management</h1>
+                    <p>Manage your store products and stock levels.</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <small>Total Products</small>
+                        <h2 id="count">0</h2>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-card">
+            <header class="modal-header">
+                <h2 id="modalTitle">Add Product</h2>
+                <button class="close-btn" onclick="toggleModal()">&times;</button>
+            </header>
+            <div class="modal-body">
+                <input type="hidden" id="editId">
+                
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" id="name" placeholder="Product name">
+                </div>
+
+                <div class="field">
+                    <label>Price ($)</label>
+                    <input type="number" id="price" placeholder="0.00">
+                </div>
+
+                <div class="field">
+                    <label>Image URL</label>
+                    <input type="text" id="image" placeholder="Paste link here..." oninput="updatePreview()">
+                </div>
+
+                <div class="preview-box">
+                    <img id="imagePreview" src="https://via.placeholder.com/150?text=No+Image" alt="Preview">
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button onclick="toggleModal()" class="btn-text">Cancel</button>
+                <button onclick="saveProduct()" class="btn-save">Save Changes</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

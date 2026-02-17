@@ -1,0 +1,44 @@
+:root {
+    --primary: #4f46e5;
+    --sidebar: #1e293b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+/* Layout */
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
+
+.sidebar { width: 240px; background: var(--sidebar); color: white; padding: 2rem 1.5rem; display: flex; flex-direction: column; }
+.brand { font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; }
+.brand span { color: var(--primary); }
+
+.main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+.top-bar { padding: 1rem 2rem; background: white; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+
+/* Grid & Cards */
+.content-body { padding: 2rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+
+.card { background: var(--card); border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; transition: 0.2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.card-img { width: 100%; height: 180px; object-fit: cover; background: #f1f5f9; }
+.card-info { padding: 1.25rem; }
+.card-title { font-weight: 700; margin-bottom: 0.5rem; font-size: 1.1rem; }
+.card-price { color: var(--primary); font-weight: 800; font-size: 1.2rem; }
+
+/* Buttons */
+.btn-add, .btn-save { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-text { background: transparent; border: none; cursor: pointer; color: #64748b; font-weight: 600; margin-right: 1rem; }
+
+/* Modal Styles (Centered) */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal-card { background: white; width: 450px; border-radius: 16px; padding: 2rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+.field { margin-bottom: 1rem; }
+.field label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
+.field input { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+.preview-box { height: 120px; border-radius: 8px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 1rem; }
+.preview-box img { max-height: 100%; }
